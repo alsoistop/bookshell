@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Barra de topo preta com o logo e uma linha amarela por baixo (como a navbar do site) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/barra"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+    android:background="@color/preto">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" style="@style/BarraTopo"
+        android:theme="@style/ThemeOverlay.Material3.Dark.ActionBar"
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@+id/toolbarLogo" android:layout_width="32dp" android:layout_height="32dp"
+            android:layout_marginEnd="12dp" android:src="@drawable/ic_logo" android:contentDescription="@string/app_name" />
+    </com.google.android.material.appbar.MaterialToolbar>
+    <View android:layout_width="match_parent" android:layout_height="4dp" android:background="@color/amarelo" />
+</LinearLayout>

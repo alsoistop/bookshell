@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layout comum das listas (livros, autores, empréstimos): filtros, lista com "puxar para atualizar" e estado vazio -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+
+    <HorizontalScrollView android:id="@+id/filtrosScroll" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:scrollbars="none" android:visibility="gone">
+        <com.google.android.material.chip.ChipGroup android:id="@+id/filtros" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="8dp"
+            app:singleLine="true" app:singleSelection="true" app:selectionRequired="true" />
+    </HorizontalScrollView>
+
+    <!-- Aparece quando há uma pesquisa ativa: mostra o termo e permite voltar à lista completa -->
+    <LinearLayout android:id="@+id/barraPesquisa" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" android:background="@color/amarelo_claro"
+        android:paddingStart="16dp" android:paddingEnd="8dp" android:visibility="gone">
+        <TextView android:id="@+id/textoPesquisa" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:maxLines="1" android:ellipsize="end" android:textColor="@color/preto" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/limparPesquisa"
+            style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="@string/limpar" android:textColor="@color/preto"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@+id/refresh"
+            android:layout_width="match_parent" android:layout_height="match_parent">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/lista" android:layout_width="match_parent"
+                android:layout_height="match_parent" android:clipToPadding="false"
+                android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="8dp" android:paddingBottom="16dp" />
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+        <!-- Mostrado quando a lista está vazia ou houve erro -->
+        <LinearLayout android:id="@+id/vazio" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:orientation="vertical" android:gravity="center_horizontal"
+            android:padding="32dp" android:visibility="gone">
+            <ImageView android:id="@+id/vazioIcone" android:layout_width="64dp" android:layout_height="64dp"
+                android:src="@drawable/ic_livro" app:tint="@color/linha" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/vazioTexto" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:gravity="center" android:textSize="17sp" android:textStyle="bold"
+                android:textColor="@color/preto" />
+            <TextView android:id="@+id/vazioSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:gravity="center" android:text="@string/puxar_atualizar"
+                android:textColor="@color/cinzento" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

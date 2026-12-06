@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Detalhe de um autor: cabeçalho, biografia e livros desse autor na biblioteca -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+    android:background="@color/white">
+
+    <include layout="@layout/barra_topo" />
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.core.widget.NestedScrollView android:id="@+id/scroll" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:clipToPadding="false" android:visibility="invisible">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+                    android:gravity="center_horizontal" android:background="@color/amarelo" android:padding="24dp">
+                    <TextView android:id="@+id/a_iniciais" android:layout_width="88dp" android:layout_height="88dp"
+                        android:background="@drawable/fundo_avatar_branco" android:gravity="center"
+                        android:textColor="@color/preto" android:textSize="32sp" android:textStyle="bold" android:importantForAccessibility="no" />
+                    <TextView android:id="@+id/a_nome" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp" android:gravity="center" android:textColor="@color/preto" android:textSize="24sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/a_sub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp" android:textColor="@color/preto" />
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="4dp" android:background="@color/preto" />
+
+                <TextView style="@style/TituloSeccao" android:layout_marginStart="16dp" android:layout_marginTop="20dp" android:text="@string/biografia" />
+                <TextView android:id="@+id/a_bio" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginTop="8dp"
+                    android:lineSpacingMultiplier="1.3" android:textColor="@color/preto" android:textSize="15sp" />
+
+                <TextView style="@style/TituloSeccao" android:layout_marginStart="16dp" android:layout_marginTop="24dp" android:text="@string/livros_do_autor" />
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/a_livros" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:nestedScrollingEnabled="false" android:paddingStart="12dp"
+                    android:paddingEnd="12dp" android:paddingTop="4dp" android:paddingBottom="16dp" android:clipToPadding="false" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator android:id="@+id/progresso"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"
+            android:indeterminate="true" app:indicatorColor="@color/preto" />
+    </FrameLayout>
+</LinearLayout>

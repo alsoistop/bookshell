@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo da Biblioteca: livro aberto amarelo num quadrado preto de cantos arredondados (cores do projeto) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#0D0D0D"
+        android:pathData="M22,0h64a22,22 0 0,1 22,22v64a22,22 0 0,1 -22,22h-64a22,22 0 0,1 -22,-22v-64a22,22 0 0,1 22,-22z" />
+    <path android:fillColor="#FFD400" android:pathData="M24,36 L51,42 L51,80 L24,74 Z M84,36 L57,42 L57,80 L84,74 Z" />
+</vector>

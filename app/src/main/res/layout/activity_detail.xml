@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Detalhe de um livro: cabeçalho amarelo com capa e estado, informação e descrição -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+    android:background="@color/white">
+
+    <include layout="@layout/barra_topo" />
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:clipToPadding="false" android:visibility="invisible">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+
+                <!-- Cabeçalho -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+                    android:background="@color/amarelo" android:padding="20dp">
+                    <TextView android:id="@+id/d_capa" android:layout_width="84dp" android:layout_height="118dp"
+                        android:background="@drawable/fundo_capa" android:gravity="center" android:paddingStart="8dp"
+                        android:textColor="@color/amarelo" android:textSize="36sp" android:textStyle="bold" android:importantForAccessibility="no" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:layout_marginStart="16dp" android:orientation="vertical">
+                        <TextView android:id="@+id/d_titulo" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:textColor="@color/preto" android:textSize="22sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/d_autor_link" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp" android:minHeight="32dp" android:gravity="center_vertical"
+                            android:textColor="@color/preto" android:textSize="16sp" android:background="?attr/selectableItemBackground" />
+                        <TextView android:id="@+id/d_estado" style="@style/Etiqueta" android:layout_marginTop="8dp" />
+                    </LinearLayout>
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="4dp" android:background="@color/preto" />
+
+                <!-- Disponibilidade -->
+                <TextView android:id="@+id/d_disp" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_margin="16dp" android:padding="14dp" android:background="@color/amarelo_claro"
+                    android:textColor="@color/preto" android:textStyle="bold" />
+
+                <!-- Informação -->
+                <TextView style="@style/TituloSeccao" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:text="@string/informacao" />
+                <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_margin="16dp" android:layout_marginTop="8dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+                        android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="4dp" android:paddingBottom="4dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+                    android:paddingTop="10dp" android:paddingBottom="10dp">
+                    <TextView android:layout_width="110dp" android:layout_height="wrap_content" android:text="@string/autor"
+                        android:textColor="@color/cinzento" />
+                    <TextView android:id="@+id/d_autor" android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:textColor="@color/preto" android:textStyle="bold" android:textIsSelectable="true" />
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/linha" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+                    android:paddingTop="10dp" android:paddingBottom="10dp">
+                    <TextView android:layout_width="110dp" android:layout_height="wrap_content" android:text="@string/categoria"
+                        android:textColor="@color/cinzento" />
+                    <TextView android:id="@+id/d_categoria" android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:textColor="@color/preto" android:textStyle="bold" android:textIsSelectable="true" />
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/linha" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+                    android:paddingTop="10dp" android:paddingBottom="10dp">
+                    <TextView android:layout_width="110dp" android:layout_height="wrap_content" android:text="@string/ano"
+                        android:textColor="@color/cinzento" />
+                    <TextView android:id="@+id/d_ano" android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:textColor="@color/preto" android:textStyle="bold" android:textIsSelectable="true" />
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/linha" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+                    android:paddingTop="10dp" android:paddingBottom="10dp">
+                    <TextView android:layout_width="110dp" android:layout_height="wrap_content" android:text="@string/isbn"
+                        android:textColor="@color/cinzento" />
+                    <TextView android:id="@+id/d_isbn" android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:textColor="@color/preto" android:textStyle="bold" android:textIsSelectable="true" />
+                </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Descrição -->
+                <TextView style="@style/TituloSeccao" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:text="@string/descricao" />
+                <TextView android:id="@+id/d_desc" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginTop="8dp" android:layout_marginBottom="24dp"
+                    android:lineSpacingMultiplier="1.3" android:textColor="@color/preto" android:textSize="15sp" />
+
+                <com.google.android.material.button.MaterialButton android:id="@+id/d_ver_autor" style="@style/BotaoContorno"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp" android:layout_marginBottom="24dp" android:text="@string/ver_autor"
+                    app:icon="@drawable/ic_autores" app:iconTint="@color/preto" />
+            </LinearLayout>
+        </ScrollView>
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator android:id="@+id/progresso"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"
+            android:indeterminate="true" app:indicatorColor="@color/preto" />
+    </FrameLayout>
+</LinearLayout>

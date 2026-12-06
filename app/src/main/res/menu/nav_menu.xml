@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Separadores da barra de navegação inferior -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_livros" android:icon="@drawable/ic_livro" android:title="@string/nav_livros" />
+    <item android:id="@+id/nav_autores" android:icon="@drawable/ic_autores" android:title="@string/nav_autores" />
+    <item android:id="@+id/nav_emprestimos" android:icon="@drawable/ic_emprestimos" android:title="@string/nav_emprestimos" />
+    <item android:id="@+id/nav_perfil" android:icon="@drawable/ic_perfil" android:title="@string/nav_perfil" />
+</menu>

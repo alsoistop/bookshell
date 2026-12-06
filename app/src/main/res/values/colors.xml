@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Identidade visual (igual ao site): preto e amarelo -->
+    <color name="preto">#FF0D0D0D</color>
+    <color name="amarelo">#FFFFD400</color>
+    <color name="amarelo_escuro">#FFE6BF00</color>
+    <color name="amarelo_claro">#FFFFF6CC</color>
+    <color name="cinzento">#FF6B6B6B</color>
+    <color name="cinzento_claro">#FFF2F2F2</color>
+    <color name="linha">#FFE0E0E0</color>
+    <color name="vermelho">#FFC62828</color>
+    <color name="verde">#FF2E7D32</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

@@ -1,0 +1,99 @@
+<resources>
+    <string name="app_name">Library</string>
+    <string name="slogan">Your library, in your pocket</string>
+
+    <!-- Login -->
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="entrar">Sign in</string>
+    <string name="bem_vindo">Welcome</string>
+    <string name="bem_vindo_sub">Sign in with your reader account</string>
+    <string name="campos_obrigatorios">Fill in email and password</string>
+    <string name="campo_obrigatorio">Required field</string>
+    <string name="email_invalido">Invalid email</string>
+    <string name="login_invalido">Invalid credentials</string>
+    <string name="erro_rede">Network error. Try again.</string>
+    <string name="ola_fmt">Hello, %1$s!</string>
+
+    <!-- Menu e navegação -->
+    <string name="sair">Log out</string>
+    <string name="pesquisar">Search</string>
+    <string name="pesquisar_livros">Title or author…</string>
+    <string name="pesquisar_autores">Author name…</string>
+    <string name="nav_livros">Books</string>
+    <string name="nav_autores">Authors</string>
+    <string name="nav_emprestimos">My loans</string>
+    <string name="nav_perfil">Profile</string>
+    <string name="voltar">Back</string>
+    <string name="sair_confirmar_titulo">Log out?</string>
+    <string name="sair_confirmar_texto">You will need to sign in again to use the app.</string>
+    <string name="cancelar">Cancel</string>
+
+    <!-- Livros -->
+    <string name="disponivel">Available</string>
+    <string name="indisponivel">Unavailable</string>
+    <string name="filtro_todos">All</string>
+    <string name="filtro_disponiveis">Available</string>
+    <string name="info_fmt">Author: %1$s\nCategory: %2$s\nYear: %3$s\nISBN: %4$s</string>
+    <string name="disp_fmt">%1$d copies available</string>
+    <string name="indisp_fmt">Unavailable. Expected return: %1$s</string>
+    <string name="sem_livros">No books found</string>
+    <string name="autor">Author</string>
+    <string name="categoria">Category</string>
+    <string name="ano">Year</string>
+    <string name="isbn">ISBN</string>
+    <string name="informacao">Information</string>
+    <string name="descricao">Description</string>
+    <string name="sem_descricao">No description available.</string>
+    <string name="ver_autor">See author</string>
+    <plurals name="exemplares">
+        <item quantity="one">%d copy available</item>
+        <item quantity="other">%d copies available</item>
+    </plurals>
+
+    <!-- Autores -->
+    <string name="sem_autores">No authors found</string>
+    <string name="biografia">Biography</string>
+    <string name="sem_biografia">No biography available.</string>
+    <string name="livros_do_autor">Books in the library</string>
+    <plurals name="n_livros">
+        <item quantity="one">%d book</item>
+        <item quantity="other">%d books</item>
+    </plurals>
+
+    <!-- Empréstimos -->
+    <string name="sem_emprestimos">You have no loans yet</string>
+    <string name="filtro_ativos">Active</string>
+    <string name="filtro_atrasados">Overdue</string>
+    <string name="filtro_devolvidos">Returned</string>
+    <string name="estado_ativo">Active</string>
+    <string name="estado_atrasado">Overdue</string>
+    <string name="estado_devolvido">Returned</string>
+    <string name="emprestado_em">Borrowed on %1$s</string>
+    <string name="devolver_ate">Return by %1$s</string>
+    <string name="devolvido_em">Returned on %1$s</string>
+    <string name="devolver_hoje">Due today</string>
+    <plurals name="faltam_dias">
+        <item quantity="one">%d day left</item>
+        <item quantity="other">%d days left</item>
+    </plurals>
+    <plurals name="dias_atraso">
+        <item quantity="one">%d day overdue</item>
+        <item quantity="other">%d days overdue</item>
+    </plurals>
+
+    <!-- Perfil -->
+    <string name="emprestimos_ativos">Active</string>
+    <string name="emprestimos_atrasados">Overdue</string>
+    <string name="emprestimos_total">Total</string>
+    <string name="os_meus_dados">My details</string>
+    <string name="resumo">Loans summary</string>
+    <string name="telefone">Phone</string>
+    <string name="aviso_atraso">You have overdue loans. Please return them to the library.</string>
+
+    <string name="limpar">Show all</string>
+    <string name="resultados_para">Results for “%1$s”</string>
+
+    <!-- Estados genéricos -->
+    <string name="puxar_atualizar">Pull down to try again</string>
+</resources>

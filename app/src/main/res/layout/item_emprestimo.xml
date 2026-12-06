@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Um empréstimo: livro, autor, datas e estado (ativo, atrasado, devolvido) -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+    android:layout_marginBottom="6dp" android:clickable="true" android:focusable="true">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <!-- Faixa lateral com a cor do estado -->
+        <View android:id="@+id/faixa" android:layout_width="8dp" android:layout_height="match_parent" android:background="@color/amarelo" />
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical" android:padding="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <TextView android:id="@+id/titulo" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:maxLines="2" android:ellipsize="end" android:textColor="@color/preto" android:textSize="16sp" android:textStyle="bold" />
+                <TextView android:id="@+id/estado" style="@style/Etiqueta" android:layout_marginStart="8dp" />
+            </LinearLayout>
+            <TextView android:id="@+id/autor" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="2dp" android:textColor="@color/cinzento" />
+            <TextView android:id="@+id/inicio" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:textColor="@color/preto" android:textSize="13sp" />
+            <TextView android:id="@+id/prazo" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/preto" android:textSize="13sp" />
+            <TextView android:id="@+id/contagem" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:textSize="13sp" android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

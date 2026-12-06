@@ -1,0 +1,94 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+        Tema da aplicação (Material 3), com as cores do site: preto e amarelo.
+        Sem ActionBar: cada ecrã tem a sua MaterialToolbar (layout), ligada com setSupportActionBar.
+    -->
+    <style name="Base.Theme.Bilbioteca" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/preto</item>
+        <item name="colorOnPrimary">@color/amarelo</item>
+        <item name="colorPrimaryContainer">@color/amarelo</item>
+        <item name="colorOnPrimaryContainer">@color/preto</item>
+        <item name="colorSecondary">@color/preto</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/amarelo</item>
+        <item name="colorOnSecondaryContainer">@color/preto</item>
+        <item name="colorTertiary">@color/amarelo_escuro</item>
+        <item name="colorError">@color/vermelho</item>
+        <item name="android:colorBackground">@color/white</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/preto</item>
+        <item name="colorSurfaceVariant">@color/cinzento_claro</item>
+        <item name="colorOnSurfaceVariant">@color/cinzento</item>
+        <item name="colorOutline">@color/preto</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+        <item name="materialCardViewStyle">@style/Cartao</item>
+        <item name="textInputStyle">@style/Widget.Material3.TextInputLayout.OutlinedBox</item>
+    </style>
+
+    <style name="Theme.Bilbioteca" parent="Base.Theme.Bilbioteca" />
+
+    <!-- Barra de topo preta com texto branco (como a navbar do site) -->
+    <style name="BarraTopo" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/preto</item>
+        <item name="titleTextColor">@color/white</item>
+        <item name="subtitleTextColor">@color/amarelo</item>
+        <item name="android:minHeight">?attr/actionBarSize</item>
+    </style>
+
+    <!-- Cartões com contorno preto e cantos ligeiramente arredondados -->
+    <style name="Cartao" parent="Widget.Material3.CardView.Outlined">
+        <item name="strokeColor">@color/preto</item>
+        <item name="strokeWidth">2dp</item>
+        <item name="cardCornerRadius">6dp</item>
+        <item name="cardBackgroundColor">@color/white</item>
+    </style>
+
+    <!-- Botão principal: amarelo com texto preto (igual ao .btn-primary do site) -->
+    <style name="BotaoAmarelo" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/amarelo</item>
+        <item name="android:textColor">@color/preto</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">6dp</item>
+        <item name="android:minHeight">56dp</item>
+    </style>
+
+    <!-- Botão de contorno preto -->
+    <style name="BotaoContorno" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/preto</item>
+        <item name="strokeWidth">2dp</item>
+        <item name="android:textColor">@color/preto</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">6dp</item>
+        <item name="android:minHeight">56dp</item>
+    </style>
+
+    <!-- Etiqueta de estado (Disponível, Atrasado, ...) -->
+    <style name="Etiqueta">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.05</item>
+    </style>
+
+    <!-- Título de secção (em maiúsculas pequenas, como os cabeçalhos das tabelas do site) -->
+    <style name="TituloSeccao">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textColor">@color/cinzento</item>
+    </style>
+
+    <!-- Indicador do separador ativo na navegação inferior: amarelo -->
+    <style name="IndicadorNav" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/amarelo</item>
+    </style>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Uma linha da lista de livros: "capa", título, autor, categoria/ano e etiqueta de disponibilidade -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+    android:layout_marginBottom="6dp" android:clickable="true" android:focusable="true">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+        android:padding="12dp" android:gravity="center_vertical">
+
+        <TextView android:id="@+id/capa" android:layout_width="52dp" android:layout_height="72dp"
+            android:background="@drawable/fundo_capa" android:gravity="center" android:paddingStart="6dp"
+            android:textColor="@color/amarelo" android:textSize="22sp" android:textStyle="bold" android:importantForAccessibility="no" />
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_marginStart="14dp" android:orientation="vertical">
+            <TextView android:id="@+id/titulo" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:maxLines="2" android:ellipsize="end" android:textColor="@color/preto" android:textSize="16sp" android:textStyle="bold" />
+            <TextView android:id="@+id/sub" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="2dp" android:maxLines="1" android:ellipsize="end" android:textColor="@color/preto" />
+            <TextView android:id="@+id/extra" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:maxLines="1" android:ellipsize="end" android:textColor="@color/cinzento" android:textSize="13sp" />
+            <TextView android:id="@+id/disp" style="@style/Etiqueta" android:layout_marginTop="6dp" />
+        </LinearLayout>
+
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_seta"
+            app:tint="@color/cinzento" android:importantForAccessibility="no" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

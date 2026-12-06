@@ -1,0 +1,99 @@
+<resources>
+    <string name="app_name">Biblioteca</string>
+    <string name="slogan">A sua biblioteca, no seu bolso</string>
+
+    <!-- Login -->
+    <string name="email">Email</string>
+    <string name="password">Palavra-passe</string>
+    <string name="entrar">Entrar</string>
+    <string name="bem_vindo">Bem-vindo</string>
+    <string name="bem_vindo_sub">Entre com a sua conta de leitor</string>
+    <string name="campos_obrigatorios">Preencha o email e a palavra-passe</string>
+    <string name="campo_obrigatorio">Campo obrigatório</string>
+    <string name="email_invalido">Email inválido</string>
+    <string name="login_invalido">Credenciais inválidas</string>
+    <string name="erro_rede">Erro de rede. Tente novamente.</string>
+    <string name="ola_fmt">Olá, %1$s!</string>
+
+    <!-- Menu e navegação -->
+    <string name="sair">Terminar sessão</string>
+    <string name="pesquisar">Pesquisar</string>
+    <string name="pesquisar_livros">Título ou autor…</string>
+    <string name="pesquisar_autores">Nome do autor…</string>
+    <string name="nav_livros">Livros</string>
+    <string name="nav_autores">Autores</string>
+    <string name="nav_emprestimos">Empréstimos</string>
+    <string name="nav_perfil">Perfil</string>
+    <string name="voltar">Voltar</string>
+    <string name="sair_confirmar_titulo">Terminar sessão?</string>
+    <string name="sair_confirmar_texto">Vai ter de entrar novamente para usar a aplicação.</string>
+    <string name="cancelar">Cancelar</string>
+
+    <!-- Livros -->
+    <string name="disponivel">Disponível</string>
+    <string name="indisponivel">Indisponível</string>
+    <string name="filtro_todos">Todos</string>
+    <string name="filtro_disponiveis">Disponíveis</string>
+    <string name="info_fmt">Autor: %1$s\nCategoria: %2$s\nAno: %3$s\nISBN: %4$s</string>
+    <string name="disp_fmt">%1$d exemplares disponíveis</string>
+    <string name="indisp_fmt">Indisponível. Devolução prevista: %1$s</string>
+    <string name="sem_livros">Nenhum livro encontrado</string>
+    <string name="autor">Autor</string>
+    <string name="categoria">Categoria</string>
+    <string name="ano">Ano</string>
+    <string name="isbn">ISBN</string>
+    <string name="informacao">Informação</string>
+    <string name="descricao">Descrição</string>
+    <string name="sem_descricao">Sem descrição disponível.</string>
+    <string name="ver_autor">Ver autor</string>
+    <plurals name="exemplares">
+        <item quantity="one">%d exemplar disponível</item>
+        <item quantity="other">%d exemplares disponíveis</item>
+    </plurals>
+
+    <!-- Autores -->
+    <string name="sem_autores">Nenhum autor encontrado</string>
+    <string name="biografia">Biografia</string>
+    <string name="sem_biografia">Sem biografia disponível.</string>
+    <string name="livros_do_autor">Livros na biblioteca</string>
+    <plurals name="n_livros">
+        <item quantity="one">%d livro</item>
+        <item quantity="other">%d livros</item>
+    </plurals>
+
+    <!-- Empréstimos -->
+    <string name="sem_emprestimos">Ainda não tem empréstimos</string>
+    <string name="filtro_ativos">Ativos</string>
+    <string name="filtro_atrasados">Atrasados</string>
+    <string name="filtro_devolvidos">Devolvidos</string>
+    <string name="estado_ativo">Ativo</string>
+    <string name="estado_atrasado">Atrasado</string>
+    <string name="estado_devolvido">Devolvido</string>
+    <string name="emprestado_em">Emprestado a %1$s</string>
+    <string name="devolver_ate">Devolver até %1$s</string>
+    <string name="devolvido_em">Devolvido a %1$s</string>
+    <string name="devolver_hoje">Devolver hoje</string>
+    <plurals name="faltam_dias">
+        <item quantity="one">Falta %d dia</item>
+        <item quantity="other">Faltam %d dias</item>
+    </plurals>
+    <plurals name="dias_atraso">
+        <item quantity="one">%d dia de atraso</item>
+        <item quantity="other">%d dias de atraso</item>
+    </plurals>
+
+    <!-- Perfil -->
+    <string name="emprestimos_ativos">Ativos</string>
+    <string name="emprestimos_atrasados">Atrasados</string>
+    <string name="emprestimos_total">Total</string>
+    <string name="os_meus_dados">Os meus dados</string>
+    <string name="resumo">Resumo dos empréstimos</string>
+    <string name="telefone">Telefone</string>
+    <string name="aviso_atraso">Tem empréstimos em atraso. Por favor devolva-os na biblioteca.</string>
+
+    <string name="limpar">Ver todos</string>
+    <string name="resultados_para">Resultados para “%1$s”</string>
+
+    <!-- Estados genéricos -->
+    <string name="puxar_atualizar">Puxe para baixo para tentar de novo</string>
+</resources>

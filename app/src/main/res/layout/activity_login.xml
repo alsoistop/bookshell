@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ecrã de login: bloco amarelo com o logo no topo e cartão com o formulário -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raiz" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:background="@color/white">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+
+        <!-- Cabeçalho -->
+        <LinearLayout android:id="@+id/cabecalho" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:gravity="center_horizontal" android:background="@color/amarelo"
+            android:paddingTop="56dp" android:paddingBottom="56dp" android:paddingStart="24dp" android:paddingEnd="24dp">
+            <ImageView android:layout_width="88dp" android:layout_height="88dp" android:src="@drawable/ic_logo"
+                android:contentDescription="@string/app_name" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                android:text="@string/app_name" android:textColor="@color/preto" android:textSize="30sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:text="@string/slogan" android:textColor="@color/preto" android:textSize="15sp" />
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="4dp" android:background="@color/preto" />
+
+        <!-- Formulário -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:padding="24dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/bem_vindo"
+                android:textColor="@color/preto" android:textSize="24sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="20dp"
+                android:text="@string/bem_vindo_sub" android:textColor="@color/cinzento" />
+
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/emailLayout"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/email"
+                app:startIconDrawable="@drawable/ic_email" app:boxStrokeColor="@color/preto" app:hintTextColor="@color/preto">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/email"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="textEmailAddress" android:autofillHints="emailAddress" android:imeOptions="actionNext" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/passwordLayout"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                android:hint="@string/password" app:startIconDrawable="@drawable/ic_cadeado" app:endIconMode="password_toggle"
+                app:boxStrokeColor="@color/preto" app:hintTextColor="@color/preto">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/password"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="textPassword" android:autofillHints="password" android:imeOptions="actionDone" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp">
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnLogin" style="@style/BotaoAmarelo"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/entrar" />
+                <com.google.android.material.progressindicator.CircularProgressIndicator android:id="@+id/progresso"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"
+                    android:indeterminate="true" android:visibility="gone" android:elevation="8dp"
+                    app:indicatorColor="@color/preto" app:indicatorSize="28dp" />
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

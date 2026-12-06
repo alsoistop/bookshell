@@ -1,0 +1,23 @@
+<resources>
+    <!-- Modo escuro do sistema: usa o mesmo tema claro (preto e amarelo), definido em values/themes.xml -->
+    <style name="Base.Theme.Bilbioteca" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/preto</item>
+        <item name="colorOnPrimary">@color/amarelo</item>
+        <item name="colorPrimaryContainer">@color/amarelo</item>
+        <item name="colorOnPrimaryContainer">@color/preto</item>
+        <item name="colorSecondary">@color/preto</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/amarelo</item>
+        <item name="colorOnSecondaryContainer">@color/preto</item>
+        <item name="colorTertiary">@color/amarelo_escuro</item>
+        <item name="colorError">@color/vermelho</item>
+        <item name="android:colorBackground">@color/white</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/preto</item>
+        <item name="colorSurfaceVariant">@color/cinzento_claro</item>
+        <item name="colorOnSurfaceVariant">@color/cinzento</item>
+        <item name="colorOutline">@color/preto</item>
+        <item name="materialCardViewStyle">@style/Cartao</item>
+        <item name="textInputStyle">@style/Widget.Material3.TextInputLayout.OutlinedBox</item>
+    </style>
+</resources>
