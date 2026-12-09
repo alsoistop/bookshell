@@ -12,7 +12,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 
-// Os quatro separadores do ecrã principal (MainActivity).
+// Os cinco separadores do ecrã principal (MainActivity).
 
 
 /** Separador "Livros": lista de livros, pesquisa e filtro Todos / Disponíveis. */
@@ -79,6 +79,49 @@ class EmprestimosFragment : ListaFragment<Emprestimo>() {
 }
 
 
+/** Separador "Reservas": as reservas ativas do utilizador, com o lugar na fila e o botão Cancelar. */
+class ReservasFragment : ListaFragment<Reserva>() {
+
+    override val adapter = ReservaAdapter(
+        aoClicar = { r ->
+            startActivity(Intent(requireContext(), DetailActivity::class.java).putExtra("id", r.livroId))
+        },
+        aoCancelar = { r -> requireContext().confirmarCancelarReserva(r.titulo) { cancelar(r) } }
+    )
+    override val textoVazio = R.string.sem_reservas
+    override val iconeVazio = R.drawable.ic_reserva
+
+    override suspend fun carregar(api: Api, termo: String) = api.reservas()
+    override fun mostrar(itens: List<Reserva>) = adapter.submit(itens)
+
+    /** Ao voltar do detalhe de um livro (onde pode ter reservado ou cancelado), atualiza a lista. */
+    private var primeiraVez = true
+
+    override fun onResume() {
+        super.onResume()
+        if (primeiraVez) primeiraVez = false else recarregar()
+    }
+
+    /** Pede ao servidor para cancelar e volta a carregar a lista. */
+    private fun cancelar(r: Reserva) {
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val resposta = ApiClient.get(Session(requireContext())).cancelarReserva(r.id)
+                requireContext().mostrarMensagem(requireContext().mensagemReserva(resposta, R.string.reserva_cancelada))
+                recarregar()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: HttpException) {
+                if (e.code() == 401) (activity as? MainActivity)?.terminarSessao(avisarServidor = false)
+                else requireContext().mostrarMensagem(R.string.erro_rede)
+            } catch (e: Exception) {
+                requireContext().mostrarMensagem(R.string.erro_rede)
+            }
+        }
+    }
+}
+
+
 /** Separador "Perfil": dados do utilizador, resumo dos empréstimos e terminar sessão. */
 class PerfilFragment : Fragment(R.layout.fragment_perfil) {
 
@@ -104,6 +147,20 @@ class PerfilFragment : Fragment(R.layout.fragment_perfil) {
         view.findViewById<TextView>(R.id.p_ola).text = getString(R.string.ola_fmt, nome?.substringBefore(' ') ?: "")
     }
 
+    /**
+     * Aviso vermelho quando há multas por pagar ou livros atrasados
+     * (nesses casos o utilizador não pode levar nem reservar livros).
+     */
+    private fun mostrarAviso(view: View, p: Perfil) {
+        val aviso = view.findViewById<View>(R.id.p_aviso)
+        val texto = view.findViewById<TextView>(R.id.p_aviso_texto)
+        when {
+            p.divida > 0 -> texto.text = getString(R.string.aviso_multa, euros(p.divida))
+            p.atrasados > 0 -> texto.setText(R.string.aviso_atraso)
+        }
+        aviso.visibility = if (p.divida > 0 || p.atrasados > 0) View.VISIBLE else View.GONE
+    }
+
     private fun carregar(view: View) {
         refresh.isRefreshing = true
         viewLifecycleOwner.lifecycleScope.launch {
@@ -116,7 +173,7 @@ class PerfilFragment : Fragment(R.layout.fragment_perfil) {
                 view.findViewById<TextView>(R.id.p_ativos).text = p.ativos.toString()
                 view.findViewById<TextView>(R.id.p_atrasados).text = p.atrasados.toString()
                 view.findViewById<TextView>(R.id.p_total).text = p.total.toString()
-                view.findViewById<View>(R.id.p_aviso).visibility = if (p.atrasados > 0) View.VISIBLE else View.GONE
+                mostrarAviso(view, p)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: HttpException) {

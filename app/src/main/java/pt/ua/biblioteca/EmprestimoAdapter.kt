@@ -28,6 +28,7 @@ class EmprestimoAdapter(
         val inicio: TextView = vista.findViewById(R.id.inicio)
         val prazo: TextView = vista.findViewById(R.id.prazo)
         val contagem: TextView = vista.findViewById(R.id.contagem)
+        val multa: TextView = vista.findViewById(R.id.multa)
     }
 
     override fun onCreateViewHolder(pai: ViewGroup, tipo: Int) = EmprestimoViewHolder(
@@ -74,6 +75,26 @@ class EmprestimoAdapter(
                 }
             }
         }
+        mostrarMulta(h.multa, e)
         h.itemView.setOnClickListener { aoClicar(e) }
+    }
+
+    /**
+     * Linha da multa: só aparece quando há multa.
+     * Devolvido -> "Multa: 2,00 € (por pagar)" ou "(paga)"; atrasado -> "Multa a acumular: 2,00 €".
+     */
+    private fun mostrarMulta(texto: TextView, e: Emprestimo) {
+        val ctx = texto.context
+        if (e.multa <= 0) {
+            texto.visibility = View.GONE
+            return
+        }
+        texto.visibility = View.VISIBLE
+        texto.text = when {
+            e.estado != "devolvido" -> ctx.getString(R.string.multa_acumular, euros(e.multa))
+            e.multaPaga -> ctx.getString(R.string.multa_paga, euros(e.multa))
+            else -> ctx.getString(R.string.multa_por_pagar, euros(e.multa))
+        }
+        texto.setTextColor(ctx.getColor(if (e.multaPaga) R.color.cinzento else R.color.vermelho))
     }
 }

@@ -96,4 +96,33 @@
 
     <!-- Estados genéricos -->
     <string name="puxar_atualizar">Puxe para baixo para tentar de novo</string>
+
+    <!-- Reservas e multas -->
+    <string name="nav_reservas">Reservas</string>
+    <string name="sem_reservas">Não tem reservas. Pode reservar um livro indisponível na página do livro.</string>
+    <string name="reservar">Reservar</string>
+    <string name="cancelar_reserva">Cancelar reserva</string>
+    <string name="cancelar_reserva_titulo">Cancelar reserva?</string>
+    <string name="cancelar_reserva_texto">Perde o seu lugar na fila de “%1$s”.</string>
+    <string name="nao">Não</string>
+    <string name="ja_reservou">Já reservou este livro. Veja o seu lugar na fila no separador Reservas.</string>
+    <string name="reserva_feita">Reserva feita</string>
+    <string name="reserva_cancelada">Reserva cancelada</string>
+    <string name="lugar_fila">%1$dº na fila</string>
+    <string name="reservado_em">Reservado a %1$s</string>
+    <string name="reserva_pronta">Já há um exemplar à sua espera na biblioteca</string>
+    <string name="reserva_espera">À espera que um exemplar seja devolvido</string>
+    <plurals name="pessoas_fila">
+        <item quantity="one">%d pessoa na fila de reservas</item>
+        <item quantity="other">%d pessoas na fila de reservas</item>
+    </plurals>
+    <string name="reserva_erro_ja_reservado">Já tem uma reserva para este livro.</string>
+    <string name="reserva_erro_ja_emprestado">Este livro já está emprestado a si.</string>
+    <string name="reserva_erro_ha_exemplares">Há exemplares disponíveis: pode levantar o livro na biblioteca.</string>
+    <string name="reserva_erro_limite">Só pode ter 3 reservas ativas ao mesmo tempo.</string>
+    <string name="reserva_erro_multas">Tem multas por pagar ou livros atrasados. Regularize na biblioteca antes de reservar.</string>
+    <string name="multa_acumular">Multa a acumular: %1$s</string>
+    <string name="multa_por_pagar">Multa: %1$s (por pagar)</string>
+    <string name="multa_paga">Multa: %1$s (paga)</string>
+    <string name="aviso_multa">Tem %1$s em multas por pagar. Enquanto não pagar na biblioteca, não pode levar nem reservar livros.</string>
 </resources>

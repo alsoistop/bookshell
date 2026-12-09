@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 
 /**
  * Ecrã principal, com quatro separadores na barra inferior:
- * Livros, Autores, Empréstimos e Perfil (cada um é um Fragment).
+ * Livros, Autores, Empréstimos, Reservas e Perfil (cada um é um Fragment).
  * O menu da barra de topo tem a pesquisa e o "terminar sessão".
  */
 class MainActivity : AppCompatActivity() {
@@ -73,6 +73,7 @@ class MainActivity : AppCompatActivity() {
         val fragment: Fragment = when (id) {
             R.id.nav_autores -> AutoresFragment()
             R.id.nav_emprestimos -> EmprestimosFragment()
+            R.id.nav_reservas -> ReservasFragment()
             R.id.nav_perfil -> PerfilFragment()
             else -> LivrosFragment()
         }
@@ -90,6 +91,7 @@ class MainActivity : AppCompatActivity() {
             when (id) {
                 R.id.nav_autores -> R.string.nav_autores
                 R.id.nav_emprestimos -> R.string.nav_emprestimos
+                R.id.nav_reservas -> R.string.nav_reservas
                 R.id.nav_perfil -> R.string.nav_perfil
                 else -> R.string.nav_livros
             }

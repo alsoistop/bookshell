@@ -18,6 +18,11 @@ fun Context.mostrarMensagem(@StringRes texto: Int) {
     Toast.makeText(this, texto, Toast.LENGTH_LONG).show()
 }
 
+/** Mostra uma mensagem curta com um texto já pronto (ex.: vindo de mensagemReserva). */
+fun Context.mostrarMensagem(texto: String) {
+    Toast.makeText(this, texto, Toast.LENGTH_LONG).show()
+}
+
 /** Apaga a sessão local e volta ao login, limpando o histórico de ecrãs. */
 fun Context.irParaLogin() {
     Session(this).clear()

@@ -24,6 +24,9 @@
                 android:textColor="@color/preto" android:textSize="13sp" />
             <TextView android:id="@+id/contagem" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="4dp" android:textSize="13sp" android:textStyle="bold" />
+            <!-- Multa (só quando houve atraso) -->
+            <TextView android:id="@+id/multa" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:textSize="13sp" android:textStyle="bold" android:visibility="gone" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

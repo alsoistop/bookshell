@@ -4,5 +4,6 @@
     <item android:id="@+id/nav_livros" android:icon="@drawable/ic_livro" android:title="@string/nav_livros" />
     <item android:id="@+id/nav_autores" android:icon="@drawable/ic_autores" android:title="@string/nav_autores" />
     <item android:id="@+id/nav_emprestimos" android:icon="@drawable/ic_emprestimos" android:title="@string/nav_emprestimos" />
+    <item android:id="@+id/nav_reservas" android:icon="@drawable/ic_reserva" android:title="@string/nav_reservas" />
     <item android:id="@+id/nav_perfil" android:icon="@drawable/ic_perfil" android:title="@string/nav_perfil" />
 </menu>

@@ -10,8 +10,11 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.button.MaterialButton
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
+import retrofit2.Response
 
 /** Detalhe de um livro. Recebe o "id" por Intent e pede os dados à API. */
 class DetailActivity : AppCompatActivity() {
@@ -25,6 +28,9 @@ class DetailActivity : AppCompatActivity() {
 
         carregarDetalhe(intent.getIntExtra("id", 0))
     }
+
+    /** Id do livro aberto (usado para voltar a carregar depois de reservar ou cancelar). */
+    private val livroId get() = intent.getIntExtra("id", 0)
 
     private fun carregarDetalhe(id: Int) {
         lifecycleScope.launch {
@@ -78,8 +84,67 @@ class DetailActivity : AppCompatActivity() {
             botaoAutor.visibility = View.GONE
         }
 
+        mostrarReserva(livro)
+
         findViewById<View>(R.id.progresso).visibility = View.GONE
         findViewById<View>(R.id.scroll).visibility = View.VISIBLE
+    }
+
+    /**
+     * Zona de reserva:
+     *  - já reservei este livro   -> lugar na fila e botão "Cancelar reserva"
+     *  - não há exemplares livres -> pessoas na fila e botão "Reservar"
+     *  - há exemplares livres     -> não aparece (basta ir à biblioteca)
+     */
+    private fun mostrarReserva(livro: Livro) {
+        val caixa = findViewById<View>(R.id.d_reserva_caixa)
+        val fila = findViewById<TextView>(R.id.d_fila)
+        val botao = findViewById<MaterialButton>(R.id.d_reservar)
+        val minhaReserva = livro.minhaReserva
+        val semExemplares = livro.disponiveis <= livro.reservas
+
+        when {
+            minhaReserva != null -> {
+                caixa.visibility = View.VISIBLE
+                fila.setText(R.string.ja_reservou)
+                botao.setText(R.string.cancelar_reserva)
+                botao.setOnClickListener {
+                    confirmarCancelarReserva(livro.titulo) {
+                        acaoReserva(R.string.reserva_cancelada) { it.cancelarReserva(minhaReserva) }
+                    }
+                }
+            }
+            semExemplares -> {
+                caixa.visibility = View.VISIBLE
+                fila.text = resources.getQuantityString(R.plurals.pessoas_fila, livro.reservas, livro.reservas)
+                botao.setText(R.string.reservar)
+                botao.setOnClickListener {
+                    acaoReserva(R.string.reserva_feita) { it.reservar(livro.id) }
+                }
+            }
+            else -> caixa.visibility = View.GONE
+        }
+    }
+
+    /** Envia o pedido de reservar/cancelar, mostra o resultado e volta a carregar o livro. */
+    private fun acaoReserva(sucesso: Int, pedido: suspend (Api) -> Response<RespostaReserva>) {
+        val botao = findViewById<MaterialButton>(R.id.d_reservar)
+        botao.isEnabled = false
+        lifecycleScope.launch {
+            try {
+                val resposta = pedido(ApiClient.get(Session(this@DetailActivity)))
+                mostrarMensagem(mensagemReserva(resposta, sucesso))
+                carregarDetalhe(livroId)
+            } catch (e: CancellationException) {
+                throw e                                   // o ecrã foi fechado: não é um erro
+            } catch (e: HttpException) {
+                if (e.code() == 401) irParaLogin() else mostrarMensagem(R.string.erro_rede)
+            } catch (e: Exception) {
+                mostrarMensagem(R.string.erro_rede)
+            } finally {
+                botao.isEnabled = true
+            }
+        }
     }
 }
 

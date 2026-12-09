@@ -34,6 +34,17 @@
                     android:layout_margin="16dp" android:padding="14dp" android:background="@color/amarelo_claro"
                     android:textColor="@color/preto" android:textStyle="bold" />
 
+                <!-- Reserva: só aparece quando não há exemplares livres (ou quando já reservou) -->
+                <LinearLayout android:id="@+id/d_reserva_caixa" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginBottom="8dp"
+                    android:orientation="vertical" android:visibility="gone">
+                    <TextView android:id="@+id/d_fila" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp" android:textColor="@color/preto" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/d_reservar" style="@style/BotaoAmarelo"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/reservar"
+                        app:icon="@drawable/ic_reserva" app:iconTint="@color/preto" />
+                </LinearLayout>
+
                 <!-- Informação -->
                 <TextView style="@style/TituloSeccao" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:text="@string/informacao" />
                 <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content"

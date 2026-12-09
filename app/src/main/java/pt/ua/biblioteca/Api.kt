@@ -30,7 +30,9 @@ data class Livro(
     val isbn: String?,
     val descricao: String?,
     val disponiveis: Int,      // exemplares livres neste momento
-    val proxima: String?       // data prevista da próxima devolução (se não houver livres)
+    val proxima: String?,      // data prevista da próxima devolução (se não houver livres)
+    val reservas: Int,         // pessoas na fila de reservas (0 na lista de livros de um autor)
+    @SerializedName("minha_reserva") val minhaReserva: Int?   // id da minha reserva deste livro, ou null
 )
 
 /** Um autor na lista de api/autores.php. */
@@ -59,8 +61,24 @@ data class Emprestimo(
     @SerializedName("data_inicio") val dataInicio: String,
     @SerializedName("data_prevista") val dataPrevista: String,
     @SerializedName("data_devolucao") val dataDevolucao: String?,
-    val estado: String         // "ativo", "atrasado" ou "devolvido"
+    val estado: String,        // "ativo", "atrasado" ou "devolvido"
+    val multa: Double,         // euros: guardada na devolução, ou a acumular se está atrasado
+    @SerializedName("multa_paga") val multaPaga: Boolean
 )
+
+/** Uma reserva ativa do utilizador (api/reservas.php). */
+data class Reserva(
+    val id: Int,
+    @SerializedName("livro_id") val livroId: Int,
+    val titulo: String,
+    val autor: String?,
+    @SerializedName("data_reserva") val dataReserva: String,
+    val posicao: Int,          // lugar na fila (1 = o próximo)
+    val pronto: Boolean        // há um exemplar à espera deste utilizador
+)
+
+/** Resposta de api/reservas.php (POST): ok, ou o erro com um código que a app traduz. */
+data class RespostaReserva(val ok: Boolean?, val erro: String?, val codigo: String?)
 
 /** Dados do utilizador autenticado (api/perfil.php). */
 data class Perfil(
@@ -69,7 +87,9 @@ data class Perfil(
     val telefone: String?,
     val ativos: Int,
     val atrasados: Int,
-    val total: Int
+    val total: Int,
+    val reservas: Int,         // reservas ativas
+    val divida: Double         // multas por pagar (euros)
 )
 
 
@@ -112,6 +132,26 @@ interface Api {
     /** Perfil do utilizador autenticado. */
     @GET("perfil.php")
     suspend fun perfil(): Perfil
+
+    /** Reservas ativas do utilizador, com o lugar na fila. */
+    @GET("reservas.php")
+    suspend fun reservas(): List<Reserva>
+
+    /** Reserva um livro. Response<...> porque o erro 409 traz um corpo JSON que queremos ler. */
+    @FormUrlEncoded
+    @POST("reservas.php")
+    suspend fun reservar(
+        @Field("livro_id") livroId: Int,
+        @Field("op") op: String = "criar"
+    ): Response<RespostaReserva>
+
+    /** Cancela uma reserva do utilizador. */
+    @FormUrlEncoded
+    @POST("reservas.php")
+    suspend fun cancelarReserva(
+        @Field("id") id: Int,
+        @Field("op") op: String = "cancelar"
+    ): Response<RespostaReserva>
 }
 
 // Cliente HTTP

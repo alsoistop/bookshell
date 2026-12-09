@@ -17,3 +17,5 @@
 -keep class pt.ua.biblioteca.AutorDetalhe { *; }
 -keep class pt.ua.biblioteca.Emprestimo { *; }
 -keep class pt.ua.biblioteca.Perfil { *; }
+-keep class pt.ua.biblioteca.Reserva { *; }
+-keep class pt.ua.biblioteca.RespostaReserva { *; }

@@ -96,4 +96,33 @@
 
     <!-- Estados genéricos -->
     <string name="puxar_atualizar">Pull down to try again</string>
+
+    <!-- Reservations and fines -->
+    <string name="nav_reservas">Holds</string>
+    <string name="sem_reservas">You have no reservations. You can reserve an unavailable book on its page.</string>
+    <string name="reservar">Reserve</string>
+    <string name="cancelar_reserva">Cancel reservation</string>
+    <string name="cancelar_reserva_titulo">Cancel reservation?</string>
+    <string name="cancelar_reserva_texto">You will lose your place in the queue for “%1$s”.</string>
+    <string name="nao">No</string>
+    <string name="ja_reservou">You have reserved this book. See your place in the queue in the Holds tab.</string>
+    <string name="reserva_feita">Book reserved</string>
+    <string name="reserva_cancelada">Reservation cancelled</string>
+    <string name="lugar_fila">#%1$d in queue</string>
+    <string name="reservado_em">Reserved on %1$s</string>
+    <string name="reserva_pronta">A copy is waiting for you at the library</string>
+    <string name="reserva_espera">Waiting for a copy to be returned</string>
+    <plurals name="pessoas_fila">
+        <item quantity="one">%d person in the reservation queue</item>
+        <item quantity="other">%d people in the reservation queue</item>
+    </plurals>
+    <string name="reserva_erro_ja_reservado">You already have a reservation for this book.</string>
+    <string name="reserva_erro_ja_emprestado">You already have this book on loan.</string>
+    <string name="reserva_erro_ha_exemplares">Copies are available: you can pick up the book at the library.</string>
+    <string name="reserva_erro_limite">You can only have 3 active reservations at a time.</string>
+    <string name="reserva_erro_multas">You have unpaid fines or overdue books. Please settle them at the library before reserving.</string>
+    <string name="multa_acumular">Fine so far: %1$s</string>
+    <string name="multa_por_pagar">Fine: %1$s (unpaid)</string>
+    <string name="multa_paga">Fine: %1$s (paid)</string>
+    <string name="aviso_multa">You have %1$s in unpaid fines. Until you pay at the library, you cannot borrow or reserve books.</string>
 </resources>

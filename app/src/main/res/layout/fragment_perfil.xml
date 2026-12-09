@@ -24,14 +24,14 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Aviso de atraso -->
+                <!-- Aviso de multas por pagar ou de atraso -->
                 <LinearLayout android:id="@+id/p_aviso" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="16dp" android:orientation="horizontal" android:gravity="center_vertical"
                     android:background="@color/vermelho" android:padding="12dp" android:visibility="gone">
                     <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_aviso"
                         app:tint="@color/white" android:importantForAccessibility="no" />
                     <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                        android:layout_marginStart="10dp" android:text="@string/aviso_atraso" android:textColor="@color/white" android:textStyle="bold" />
+                        android:layout_marginStart="10dp" android:id="@+id/p_aviso_texto" android:text="@string/aviso_atraso" android:textColor="@color/white" android:textStyle="bold" />
                 </LinearLayout>
 
                 <!-- Resumo -->
