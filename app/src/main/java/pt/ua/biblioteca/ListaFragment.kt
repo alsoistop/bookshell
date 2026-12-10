@@ -15,6 +15,8 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 
@@ -41,6 +43,9 @@ abstract class ListaFragment<T> : Fragment(R.layout.fragment_lista) {
     /** Todos os itens recebidos do servidor (antes do filtro local). */
     private var itens: List<T> = emptyList()
     private var filtro = 0
+
+    /** Pedido ao servidor em curso (para o cancelar se chegar uma pesquisa mais recente). */
+    private var carregamento: Job? = null
 
     // --- O que cada separador define ----------------------------------------
 
@@ -105,8 +110,11 @@ abstract class ListaFragment<T> : Fragment(R.layout.fragment_lista) {
 
     /** Volta a pedir os dados ao servidor. */
     fun recarregar() {
+        // Cancela o pedido anterior: assim uma resposta antiga (de letras já apagadas)
+        // nunca substitui o resultado da pesquisa mais recente
+        carregamento?.cancel()
         refresh.isRefreshing = true
-        viewLifecycleOwner.lifecycleScope.launch {
+        carregamento = viewLifecycleOwner.lifecycleScope.launch {
             try {
                 itens = carregar(ApiClient.get(Session(requireContext())), termo)
                 atualizarLista()
@@ -119,7 +127,8 @@ abstract class ListaFragment<T> : Fragment(R.layout.fragment_lista) {
             } catch (e: Exception) {
                 mostrarErro()
             } finally {
-                refresh.isRefreshing = false
+                // Só o pedido mais recente (não cancelado) esconde o indicador de carregamento
+                if (isActive) refresh.isRefreshing = false
             }
         }
     }
