@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Uma reserva: livro, autor, lugar na fila e botão para cancelar -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+    android:layout_marginBottom="6dp" android:clickable="true" android:focusable="true">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <!-- Faixa lateral: amarela quando já há um exemplar à espera -->
+        <View android:id="@+id/faixa" android:layout_width="8dp" android:layout_height="match_parent" android:background="@color/linha" />
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical" android:padding="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <TextView android:id="@+id/titulo" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:maxLines="2" android:ellipsize="end" android:textColor="@color/preto" android:textSize="16sp" android:textStyle="bold" />
+                <TextView android:id="@+id/posicao" style="@style/Etiqueta" android:layout_marginStart="8dp" android:textColor="@color/preto" />
+            </LinearLayout>
+            <TextView android:id="@+id/autor" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="2dp" android:textColor="@color/cinzento" />
+            <TextView android:id="@+id/data" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:textColor="@color/preto" android:textSize="13sp" />
+            <TextView android:id="@+id/estadoFila" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:textColor="@color/preto" android:textSize="13sp" android:textStyle="bold" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/cancelar" style="@style/BotaoContorno"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:minHeight="48dp" android:text="@string/cancelar_reserva" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
