@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Menu da barra de topo: pesquisa (só nos separadores Livros e Autores) e terminar sessão -->
+<!-- Menu da barra de topo: só a pesquisa (nos separadores Livros e Autores).
+     O "terminar sessão" está apenas no separador Perfil. -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
     <item android:id="@+id/action_search" android:icon="@drawable/ic_pesquisa" android:title="@string/pesquisar"
         app:actionViewClass="androidx.appcompat.widget.SearchView" app:showAsAction="ifRoom|collapseActionView" />
-    <item android:id="@+id/action_logout" android:icon="@drawable/ic_sair" android:title="@string/sair" app:showAsAction="never" />
 </menu>

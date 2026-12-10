@@ -15,12 +15,14 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * Ecrã principal, com quatro separadores na barra inferior:
+ * Ecrã principal, com cinco separadores na barra inferior:
  * Livros, Autores, Empréstimos, Reservas e Perfil (cada um é um Fragment).
- * O menu da barra de topo tem a pesquisa e o "terminar sessão".
+ * O menu da barra de topo tem apenas a pesquisa; o "terminar sessão" está no Perfil.
  */
 class MainActivity : AppCompatActivity() {
 
@@ -28,6 +30,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var toolbar: MaterialToolbar
     private lateinit var nav: BottomNavigationView
     private var itemPesquisa: MenuItem? = null
+    /** Pesquisa agendada (à espera que o utilizador pare de escrever). */
+    private var pesquisaPendente: Job? = null
 
     // --- Ciclo de vida ------------------------------------------------------
 
@@ -106,21 +110,20 @@ class MainActivity : AppCompatActivity() {
         menuInflater.inflate(R.menu.main_menu, menu)
         itemPesquisa = menu.findItem(R.id.action_search)
 
-        // Pesquisa: ao submeter o texto, o separador atual recarrega a lista filtrada
+        // Pesquisa "em tempo real": a lista atualiza-se enquanto o utilizador escreve
         val pesquisa = itemPesquisa!!.actionView as SearchView
         pesquisa.maxWidth = Int.MAX_VALUE
         pesquisa.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            // Enter continua a funcionar: pesquisa logo (sem esperar) e esconde o teclado
             override fun onQueryTextSubmit(texto: String?): Boolean {
-                (fragmentAtual() as? Pesquisavel)?.pesquisar(texto.orEmpty().trim())
+                pesquisaPendente?.cancel()
+                aplicarPesquisa(texto.orEmpty().trim())
                 pesquisa.clearFocus()
                 return true
             }
-            // Ao apagar o texto todo (ou tocar no X), volta a mostrar todos os livros
+            // A cada letra escrita (ou apagada) agenda uma nova pesquisa
             override fun onQueryTextChange(texto: String?): Boolean {
-                val atual = fragmentAtual() as? ListaFragment<*>
-                if (texto.isNullOrBlank() && atual != null && atual.termo.isNotEmpty()) {
-                    (atual as? Pesquisavel)?.pesquisar("")
-                }
+                agendarPesquisa(texto.orEmpty().trim())
                 return true
             }
         })
@@ -128,6 +131,7 @@ class MainActivity : AppCompatActivity() {
         itemPesquisa!!.setOnActionExpandListener(object : MenuItem.OnActionExpandListener {
             override fun onMenuItemActionExpand(item: MenuItem) = true
             override fun onMenuItemActionCollapse(item: MenuItem): Boolean {
+                pesquisaPendente?.cancel()
                 val atual = fragmentAtual() as? ListaFragment<*>
                 if (atual != null && atual.termo.isNotEmpty()) (atual as? Pesquisavel)?.pesquisar("")
                 return true
@@ -158,17 +162,28 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean =
-        if (item.itemId == R.id.action_logout) {
-            confirmarSaida()
-            true
-        } else {
-            super.onOptionsItemSelected(item)
+    /**
+     * "Debounce": em vez de pedir ao servidor a cada tecla, espera [ESPERA_PESQUISA_MS]
+     * depois da última tecla. Se o utilizador escrever outra letra antes disso,
+     * a pesquisa anterior é cancelada e o tempo volta a contar.
+     */
+    private fun agendarPesquisa(texto: String) {
+        pesquisaPendente?.cancel()
+        pesquisaPendente = lifecycleScope.launch {
+            delay(ESPERA_PESQUISA_MS)
+            aplicarPesquisa(texto)
         }
+    }
 
-    // --- Logout -------------------------------------------------------------
+    /** Pede ao separador atual (Livros ou Autores) para filtrar, se o texto mudou. */
+    private fun aplicarPesquisa(texto: String) {
+        val atual = fragmentAtual() as? ListaFragment<*> ?: return
+        if (texto != atual.termo) (atual as? Pesquisavel)?.pesquisar(texto)
+    }
 
-    /** Pergunta antes de terminar a sessão. */
+    // --- Logout (só no separador Perfil) -------------------------------------
+
+    /** Pergunta antes de terminar a sessão. Chamado pelo botão "Terminar sessão" do Perfil. */
     fun confirmarSaida() {
         MaterialAlertDialogBuilder(this)
             .setTitle(R.string.sair_confirmar_titulo)
@@ -190,5 +205,10 @@ class MainActivity : AppCompatActivity() {
             }
             irParaLogin()
         }
+    }
+
+    companion object {
+        /** Tempo (ms) a esperar depois da última tecla antes de pesquisar. */
+        private const val ESPERA_PESQUISA_MS = 400L
     }
 }
